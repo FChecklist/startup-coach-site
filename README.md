@@ -26,7 +26,7 @@ Spec: `PAYMENT_LEDGER_ABC_SPEC_2026-10-13.md` in the compliance-tracker repo. Co
 (wrangler needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN from the user environment.)
 
 ## Contact details used
-Phone (+91) 96503 97480, e-mail rajatsiroffice@gmail.com (the same as on the IT Services site).
+Contact: use the contact details in the footer of the live site, https://startupcoach.rajatsir.com/ (no personal phone or e-mail is published in this README).
 
 ## Look, install and footer (14 Oct 2026)
 - Bright palette only (saffron, teal, sky blue, cream); `tools/check-site.mjs` fails the build on a very dark background.
