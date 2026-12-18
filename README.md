@@ -1,3 +1,5 @@
+> **DO NOT DEPLOY THIS REPOSITORY (notice of 18 Dec 2026, project manager).** The live Rajat Sir website (startup.rajatsir.com) is built from FChecklist/rajatsir-site, not from this repo. This repo still holds the OLD single-page site with the paid checkout (a fixed price, Razorpay and a payment ledger). Its deploy command points at the live Pages project name, so a deploy from here would put the old paid checkout back on the live site. Source: audit P09-A1 finding F06 (ops-register, audit-reports for P09). Do not run `wrangler pages deploy` from this repo. This notice changes documentation only.
+
 # Rajat Agarwal, Startup Coach: single-page website
 
 Live: https://rajat-agarwal-startup-coach.pages.dev (free Cloudflare Pages + Pages Functions + one free D1 database for the payment ledger; no paid add-ons).
