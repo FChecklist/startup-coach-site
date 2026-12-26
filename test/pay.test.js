@@ -97,6 +97,13 @@ describe("verify", () => {
     const r = await verify({ request: req("/api/verify", { razorpay_order_id: oid, razorpay_payment_id: "pay_ABC123456", razorpay_signature: sig(oid, "pay_ABC123456") }), env }); restore();
     expect(r.status).toBe(200); expect(calls.some((c) => c.url.endsWith("/capture"))).toBe(true);
   });
+  test("an authorized payment that cannot be captured yet answers 'confirming' and mails nothing", async () => {
+    const oid = await makeOrder(); payments.pay_ABC123456 = { id: "pay_ABC123456", order_id: oid, amount: 1999900, currency: "INR", status: "authorized" };
+    const stub = globalThis.fetch;
+    globalThis.fetch = async (url, init) => (String(url).endsWith("/capture") ? new Response("{}", { status: 500 }) : stub(url, init));
+    const r = await verify({ request: req("/api/verify", { razorpay_order_id: oid, razorpay_payment_id: "pay_ABC123456", razorpay_signature: sig(oid, "pay_ABC123456") }), env }); restore();
+    expect(r.status).toBe(202); expect((await r.json()).confirming).toBe(true); expect(sent.length).toBe(0);
+  });
   test("works without a mail key: confirms, reports not mailed", async () => {
     const oid = await makeOrder(); payments.pay_ABC123456 = { id: "pay_ABC123456", order_id: oid, amount: 1999900, currency: "INR", status: "captured" };
     const r = await verify({ request: req("/api/verify", { razorpay_order_id: oid, razorpay_payment_id: "pay_ABC123456", razorpay_signature: sig(oid, "pay_ABC123456") }), env: { ...env, RESEND_API_KEY: undefined } }); restore();

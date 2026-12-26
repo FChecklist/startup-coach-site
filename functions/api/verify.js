@@ -58,6 +58,8 @@ export async function onRequestPost(ctx) {
     } catch { /* a ledger line must never undo a paid booking */ }
     await later(ctx, () => pushSummaries(env, Date.now()));
   }
+  // Project RAJATSIR, 26 Dec 2026 (SCS-05): the access link and e-mails go out only once the money is captured; until then the payer sees "confirming" and the webhook finishes it.
+  if (pay.status !== "captured") return json({ confirming: true, message: "Confirming your payment..." }, 202);
   const c = await sendConfirmation(env, { db, row, orderId, payId, order, now });
   const n = c.n;
   return json({ ok: true, accessLink: c.accessLink, paymentId: payId, orderId, total: c.total, startups: c.startups, startup: n.startup, name: n.name, email: n.email, mailed: c.sent, ownerMailed: c.ownerSent });
