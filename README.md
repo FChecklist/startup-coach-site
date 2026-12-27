@@ -24,7 +24,7 @@ Spec: `PAYMENT_LEDGER_ABC_SPEC_2026-10-13.md` in the compliance-tracker repo. Co
     node build.cjs                       # writes dist/ (needs python on the path: it applies the uniform footer, tools/ufooter.py)
     node tools/check-site.mjs dist --its C:\ct\itservices-site\dist   # pages, links, SEO, sitemap, manifest, no very dark colours
     bun test                             # payment, consent and ledger tests; Razorpay, the central service and Resend replaced by a stand-in
-    node C:\ct\tools\wrangler3\node_modules\wrangler\bin\wrangler.js pages deploy dist --project-name rajat-agarwal-startup-coach --branch main --commit-dirty=true
+    (no deploy command: this repository must not be deployed)
 (wrangler needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN from the user environment.)
 
 ## Contact details used
