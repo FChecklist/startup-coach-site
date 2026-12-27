@@ -9,7 +9,7 @@ Rules built in: seller is only IT SERVICES BY RAJAT AGARWAL; nothing internal; s
 import re, sys, os
 
 SELLER = "IT Services by Rajat Agarwal"
-ADDR = "B-1105, Shipra Krishna Vista, Indirapuram, Ghaziabad, Uttar Pradesh, 201014, India"
+ADDR = "India"
 EMAIL = "rajatsiroffice@gmail.com"
 PHONE_TXT, PHONE_TEL = "(+91) 96503 97480", "+919650397480"
 
